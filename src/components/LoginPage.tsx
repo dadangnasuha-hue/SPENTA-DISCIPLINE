@@ -25,8 +25,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   isGoogleSigningIn,
 }) => {
   const [qrModalOpen, setQrModalOpen] = useState(false);
-  const [username, setUsername] = useState('admin.spenta');
-  const [password, setPassword] = useState('demo123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -70,11 +70,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({
     <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
       {/* Left Institutional Panel */}
       <div className="lg:w-[46%] bg-[#0B2545] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+        {/* School Campus Photo Background */}
+        <img
+          src="/assets/aistudio/WhatsApp_Image_2026-12-15_at_12.00.48_dcba1590.jpeg"
+          alt="Gedung SMP Negeri 3 Kota Cirebon"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-[42%_42%] brightness-[0.86] contrast-[1.06] saturate-[0.95] pointer-events-none select-none"
+        />
+        {/* Balanced Deep Navy Gradient Scrim for Crisp Typography */}
         <div
-          className="absolute inset-0 pointer-events-none opacity-15"
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-gradient-to-br from-[#0B2545]/92 via-[#0B2545]/78 to-[#06182F]/90"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none opacity-25"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 18% 20%, #38BDF8 0%, transparent 45%), radial-gradient(circle at 85% 82%, #0284C7 0%, transparent 40%)',
+              'radial-gradient(circle at 18% 18%, #38BDF8 0%, transparent 48%), radial-gradient(circle at 86% 86%, #0284C7 0%, transparent 42%)',
           }}
         />
 
@@ -85,10 +98,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <p className="text-xs font-medium tracking-wide text-sky-300">
                 Portal Resmi Kedisiplinan
               </p>
-              <h2 className="text-base sm:text-lg font-bold text-white leading-snug">
+              <h2 className="text-base sm:text-lg font-bold text-white leading-snug drop-shadow-sm">
                 SMP Negeri 3 Kota Cirebon
               </h2>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-slate-200/95">
                 Jl. Pronggol No. 52 Pegambiran, Kec. Lemahwungkuk - Kota Cirebon
               </p>
             </div>
@@ -98,13 +111,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <p className="text-xs font-semibold text-sky-300 tracking-wide mb-2.5">
               Sistem Informasi Kedisiplinan &amp; Pembinaan Karakter Siswa
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight [text-wrap:balance]">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight [text-wrap:balance] drop-shadow-sm">
               SPENTA DISCIPLINE
             </h1>
             <p className="mt-3 text-sm sm:text-base font-medium text-sky-200 leading-snug">
               Membangun Disiplin, Menumbuhkan Karakter, Mewujudkan Generasi Berintegritas.
             </p>
-            <div className="mt-5 space-y-3.5 text-sm text-slate-200 leading-relaxed">
+            <div className="mt-5 space-y-3.5 text-sm text-slate-100/95 leading-relaxed">
               <p>
                 SPENTA DISCIPLINE merupakan platform digital terpadu yang dirancang untuk mendukung pengelolaan kedisiplinan dan pembinaan karakter peserta didik di SMP Negeri 3 Kota Cirebon.
               </p>
@@ -115,37 +128,45 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 Menghadirkan kolaborasi antara pimpinan sekolah, guru BK, wali kelas, dan seluruh tenaga pendidik dalam menciptakan lingkungan pendidikan yang tertib, positif, dan berkarakter.
               </p>
             </div>
-            <p className="mt-5 pt-4 border-t border-white/15 text-sm font-semibold text-white tracking-tight">
+            <p className="mt-5 pt-4 border-t border-white/20 text-sm font-semibold text-white tracking-tight">
               Satu Sistem, Satu Komitmen, Bersama Membentuk Generasi yang Lebih Baik.
             </p>
           </div>
         </div>
 
-        <div className="relative z-10 mt-10 pt-6 border-t border-white/15 space-y-3">
+        <div className="relative z-10 mt-10 pt-6 border-t border-white/20 space-y-3">
           <div className="grid grid-cols-3 gap-4 text-left">
             <div>
               <p className="text-xl font-bold tabular-nums text-white">3 Peran</p>
-              <p className="text-xs text-slate-300 mt-0.5">Akses utama penuh</p>
+              <p className="text-xs text-slate-200 mt-0.5">Akses utama penuh</p>
             </div>
             <div>
               <p className="text-xl font-bold tabular-nums text-white">Guru BK</p>
-              <p className="text-xs text-slate-300 mt-0.5">Dashboard + 6 modul</p>
+              <p className="text-xs text-slate-200 mt-0.5">Dashboard + 6 modul</p>
             </div>
             <div>
               <p className="text-xl font-bold tabular-nums text-white">3 Menu</p>
-              <p className="text-xs text-slate-300 mt-0.5">Wali kelas &amp; guru pelapor</p>
+              <p className="text-xs text-slate-200 mt-0.5">Wali kelas &amp; guru pelapor</p>
             </div>
           </div>
-          <p className="text-xs text-sky-200/90 leading-relaxed pt-2">
-            Catatan Tahap 1: Aplikasi berjalan dengan data contoh lokal untuk demonstrasi antarmuka dan alur kerja. Tidak menggunakan data pribadi siswa sungguhan dan belum terhubung ke server autentikasi produksi.
-          </p>
         </div>
       </div>
 
-      {/* Right Login Form & Demo Role Switcher */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-white lg:bg-slate-50">
-        <div className="w-full max-w-md space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      {/* Right Login Form Panel with Soft Ambient School Backdrop */}
+      <div className="flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14 relative overflow-hidden bg-gradient-to-br from-slate-100 via-sky-50/70 to-slate-100">
+        <img
+          src="/assets/aistudio/WhatsApp_Image_2026-12-15_at_12.00.48_dcba1590.jpeg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.18] brightness-105 contrast-[0.98] saturate-[0.9] blur-[1.5px] pointer-events-none select-none scale-[1.03]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-gradient-to-t from-white/75 via-slate-50/55 to-sky-50/65"
+        />
+
+        <div className="relative z-10 w-full max-w-md space-y-6">
+          <div className="bg-white/92 backdrop-blur-md rounded-2xl border border-white/80 p-6 sm:p-8 shadow-xl shadow-[#0B2545]/10">
             <div className="flex items-center justify-between gap-4 mb-6">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">Masuk ke Sistem</h2>
@@ -241,7 +262,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           </div>
 
           {/* Public Violation Report Shortcut */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3 shadow-sm">
+          <div className="bg-white/92 backdrop-blur-md rounded-2xl border border-white/80 p-4 flex items-center justify-between gap-3 shadow-lg shadow-[#0B2545]/8">
             <button
               type="button"
               onClick={onOpenPublicForm}
@@ -269,6 +290,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <QrCode className="w-5 h-5" />
             </button>
           </div>
+          <p className="text-center text-xs font-medium text-slate-600 pt-1">
+            Copyright © {new Date().getFullYear()} SMPN 3 Kota Cirebon · SPENTA DISCIPLINE
+          </p>
         </div>
       </div>
 

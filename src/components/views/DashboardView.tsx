@@ -183,42 +183,55 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Greeting & Scope Notice */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-medium text-sky-700">
-            {db.settings.schoolName} · Tahun Ajaran {db.settings.academicYear}
-          </p>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-            Ringkasan Kedisiplinan &amp; Pembinaan
-          </h2>
-          <p className="text-sm text-slate-500 mt-1">
-            Selamat datang, {currentUser.fullName} ({currentUser.role}
-            {currentUser.assignedClass ? ` ${currentUser.assignedClass}` : ''}).
-          </p>
-        </div>
+      {/* Greeting Hero Banner with SMPN 3 School Photo */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#0B2545] text-white p-6 sm:p-7 lg:p-8 shadow-md shadow-[#0B2545]/10">
+        <img
+          src="/assets/aistudio/WhatsApp_Image_2026-12-15_at_12.00.48_dcba1590.jpeg"
+          alt="Halaman SMP Negeri 3 Kota Cirebon"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-[58%_42%] brightness-[0.88] contrast-[1.06] saturate-[1.02] pointer-events-none select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#0B2545]/94 via-[#0B2545]/76 to-[#0B2545]/35"
+        />
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          {canAccessMenu(currentUser.role, NavMenuId.INPUT_PELANGGARAN) && (
-            <button
-              type="button"
-              onClick={() => onNavigate(NavMenuId.INPUT_PELANGGARAN)}
-              className="px-4 py-2 rounded-lg bg-[#0B2545] hover:bg-[#133563] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px]"
-            >
-              Catat Pelanggaran
-            </button>
-          )}
-          {pendingViolationsCount > 0 &&
-            capabilities.canVerifyViolation &&
-            canAccessMenu(currentUser.role, NavMenuId.VERIFIKASI_PELANGGARAN) && (
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold text-sky-300 tracking-wide">
+              {db.settings.schoolName} · Tahun Ajaran {db.settings.academicYear}
+            </p>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-white mt-1.5 drop-shadow-sm">
+              Ringkasan Kedisiplinan &amp; Pembinaan
+            </h2>
+            <p className="text-sm text-slate-100/95 mt-1">
+              Selamat datang, {currentUser.fullName} ({currentUser.role}
+              {currentUser.assignedClass ? ` ${currentUser.assignedClass}` : ''}).
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {canAccessMenu(currentUser.role, NavMenuId.INPUT_PELANGGARAN) && (
               <button
                 type="button"
-                onClick={() => onNavigate(NavMenuId.VERIFIKASI_PELANGGARAN)}
-                className="px-4 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-900 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px]"
+                onClick={() => onNavigate(NavMenuId.INPUT_PELANGGARAN)}
+                className="px-4 py-2 rounded-lg bg-white hover:bg-sky-50 text-[#0B2545] text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] shadow-sm"
               >
-                Tinjau Verifikasi ({pendingViolationsCount})
+                Catat Pelanggaran
               </button>
             )}
+            {pendingViolationsCount > 0 &&
+              capabilities.canVerifyViolation &&
+              canAccessMenu(currentUser.role, NavMenuId.VERIFIKASI_PELANGGARAN) && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate(NavMenuId.VERIFIKASI_PELANGGARAN)}
+                  className="px-4 py-2 rounded-lg border border-white/30 bg-[#0B2545]/75 hover:bg-[#0B2545]/95 backdrop-blur-sm text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px]"
+                >
+                  Tinjau Verifikasi ({pendingViolationsCount})
+                </button>
+              )}
+          </div>
         </div>
       </div>
 

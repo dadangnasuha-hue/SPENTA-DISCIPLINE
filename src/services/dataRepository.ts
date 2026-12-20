@@ -23,9 +23,15 @@ export const DataRepository = {
           mergedSettings.address = INITIAL_DEMO_STATE.settings.address;
           mergedSettings.city = INITIAL_DEMO_STATE.settings.city;
         }
-        const mergedUsers = (parsed.users ?? INITIAL_DEMO_STATE.users).map((u) =>
-          u.username === 'walikelas.9a' ? { ...u, username: 'walikelas' } : u
-        );
+        const mergedUsers = (parsed.users ?? INITIAL_DEMO_STATE.users).map((u) => {
+          if (u.username === 'walikelas.9a' || u.username === 'walikelas') {
+            return { ...u, username: 'walikelas.spenta' };
+          }
+          if (u.username === 'guru.pelapor') {
+            return { ...u, username: 'guru.mapel' };
+          }
+          return u;
+        });
         return {
           ...structuredClone(INITIAL_DEMO_STATE),
           ...parsed,
@@ -45,9 +51,15 @@ export const DataRepository = {
           mergedSettings.address = INITIAL_DEMO_STATE.settings.address;
           mergedSettings.city = INITIAL_DEMO_STATE.settings.city;
         }
-        const mergedUsers = (parsed.users ?? INITIAL_DEMO_STATE.users).map((u) =>
-          u.username === 'walikelas.9a' ? { ...u, username: 'walikelas' } : u
-        );
+        const mergedUsers = (parsed.users ?? INITIAL_DEMO_STATE.users).map((u) => {
+          if (u.username === 'walikelas.9a' || u.username === 'walikelas') {
+            return { ...u, username: 'walikelas.spenta' };
+          }
+          if (u.username === 'guru.pelapor') {
+            return { ...u, username: 'guru.mapel' };
+          }
+          return u;
+        });
         const migratedStudents = (parsed.students ?? INITIAL_DEMO_STATE.students).map((s) =>
           s.status === 'Dalam Pembinaan' ? { ...s, status: 'Aktif' as const } : s
         );

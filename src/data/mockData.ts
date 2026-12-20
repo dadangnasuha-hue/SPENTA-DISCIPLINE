@@ -62,7 +62,7 @@ export const INITIAL_DEMO_STATE: AppDatabaseState = {
     },
     {
       id: 'usr-5',
-      username: 'walikelas',
+      username: 'walikelas.spenta',
       password: 'demo123',
       fullName: 'Hendra Wijaya, S.Pd.',
       nip: '19890422 201503 1 005',
@@ -74,7 +74,7 @@ export const INITIAL_DEMO_STATE: AppDatabaseState = {
     },
     {
       id: 'usr-6',
-      username: 'guru.pelapor',
+      username: 'guru.mapel',
       password: 'demo123',
       fullName: 'Siti Nurjanah, S.Pd.',
       nip: '19930815 201903 2 008',

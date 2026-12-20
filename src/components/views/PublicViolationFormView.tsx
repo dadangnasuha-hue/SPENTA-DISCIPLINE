@@ -146,10 +146,29 @@ export const PublicViolationFormView: React.FC<PublicViolationFormViewProps> = (
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-slate-50 flex flex-col relative overflow-x-clip">
+      <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0">
+        <img
+          src="/assets/aistudio/WhatsApp_Image_2026-12-15_at_12.00.48_dcba1590.jpeg"
+          alt=""
+          className="w-full h-full object-cover object-center opacity-[0.10] brightness-105 saturate-[0.85] blur-[1px] select-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-sky-50/75 via-slate-50/88 to-slate-100/92" />
+      </div>
+
       {/* Top Institutional Header */}
-      <header className="bg-[#0B2545] text-white border-b border-white/10">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <header className="relative z-10 bg-[#0B2545] text-white border-b border-white/10 overflow-hidden">
+        <img
+          src="/assets/aistudio/WhatsApp_Image_2026-12-15_at_12.00.48_dcba1590.jpeg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_40%] opacity-35 brightness-[0.85] pointer-events-none select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#0B2545]/92 via-[#0B2545]/82 to-[#0B2545]/90"
+        />
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <SchoolLogo size={42} variant="light" className="shrink-0" />
             <div className="min-w-0">
@@ -165,7 +184,7 @@ export const PublicViolationFormView: React.FC<PublicViolationFormViewProps> = (
           <button
             type="button"
             onClick={onBackToApp}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Masuk Aplikasi</span>
@@ -173,7 +192,7 @@ export const PublicViolationFormView: React.FC<PublicViolationFormViewProps> = (
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <main className="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
         {submittedReport ? (
           <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 text-center space-y-5 shadow-sm">
             <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto">
@@ -460,8 +479,13 @@ export const PublicViolationFormView: React.FC<PublicViolationFormViewProps> = (
         )}
       </main>
 
-      <footer className="py-5 px-4 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">
-        {settings.schoolName} · {settings.address}
+      <footer className="relative z-10 py-5 px-4 text-center text-xs text-slate-600 border-t border-slate-200/80 bg-white/85 backdrop-blur-xs space-y-1">
+        <p className="font-semibold text-[#0B2545]">
+          Copyright © {new Date().getFullYear()} SMPN 3 Kota Cirebon · SPENTA DISCIPLINE
+        </p>
+        <p className="text-slate-500">
+          {settings.schoolName} · {settings.address}
+        </p>
       </footer>
     </div>
   );

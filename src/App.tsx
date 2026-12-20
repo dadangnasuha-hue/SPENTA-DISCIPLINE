@@ -386,16 +386,30 @@ export default function App() {
         onSelectMenu={setActiveMenu}
       />
 
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopBar
-          currentUser={currentUser}
-          activeMenu={effectiveMenu}
-          settings={db.settings}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onLogout={handleLogout}
-        />
+      <div className="flex-1 flex flex-col min-w-0 relative">
+        {/* Subtle Ambient Campus Background */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
+        >
+          <img
+            src="/assets/aistudio/WhatsApp_Image_2026-12-15_at_12.00.48_dcba1590.jpeg"
+            alt=""
+            className="w-full h-full object-cover object-center opacity-[0.075] brightness-105 saturate-[0.8] scale-[1.02] select-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-50/88 via-white/84 to-sky-50/88" />
+        </div>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+        <div className="relative z-10 flex-1 flex flex-col min-w-0">
+          <TopBar
+            currentUser={currentUser}
+            activeMenu={effectiveMenu}
+            settings={db.settings}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
+            onLogout={handleLogout}
+          />
+
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
           {effectiveMenu === NavMenuId.DASHBOARD && (
             <DashboardView
               db={db}
@@ -860,7 +874,14 @@ export default function App() {
               onNotify={notify}
             />
           )}
-        </main>
+          </main>
+
+          <footer className="py-4 px-6 border-t border-slate-200/80 bg-white/70 backdrop-blur-xs text-center text-xs text-slate-600">
+            <span className="font-semibold text-[#0B2545]">Copyright © {new Date().getFullYear()} SMPN 3 Kota Cirebon</span>
+            <span className="mx-2 text-slate-300">·</span>
+            <span>SPENTA DISCIPLINE</span>
+          </footer>
+        </div>
       </div>
 
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
